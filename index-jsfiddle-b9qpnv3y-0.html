@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSFiddle b9qpnv3y</title>
+
+  <style>
+    
+  </style>
+
+  
+</head>
+<body>
+  <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>QCM Physique-Chimie 6ème</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+    h1 { text-align: center; }
+    .question { margin-bottom: 20px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 0 10px #ccc; }
+    .reponse { margin-left: 20px; }
+    .correction { color: red; font-weight: bold; margin-top: 10px; }
+    .correct { color: green; font-weight: bold; }
+    #resultat { font-size: 20px; font-weight: bold; text-align: center; margin-top: 30px; }
+    button { display: block; margin: 20px auto; padding: 10px 30px; font-size: 16px; }
+  </style>
+</head>
+<body>
+
+<h1>QCM Physique-Chimie 6ème</h1>
+<form id="qcmForm">
+  <!-- Les questions seront injectées ici -->
+</form>
+
+<button onclick="corriger()">Valider mes réponses</button>
+<div id="resultat"></div>
+
+<script>
+const questions = [
+  {
+    question: "1. Quel est l’état de l’eau à 100°C ?",
+    options: ["Solide", "Liquide", "Gazeux"],
+    correct: 2,
+    correction: "À 100°C, l'eau bout et devient vapeur : elle est donc à l'état gazeux."
+  },
+  {
+    question: "2. Quel est l’état de l’eau à 0°C ?",
+    options: ["Liquide", "Gazeux", "Solide"],
+    correct: 2,
+    correction: "À 0°C, l’eau gèle : elle est donc solide (glace)."
+  },
+  {
+    question: "3. Quel objet est une source de lumière ?",
+    options: ["La Lune", "Le Soleil", "Un miroir"],
+    correct: 1,
+    correction: "Le Soleil est une source primaire de lumière. La Lune reflète la lumière."
+  },
+  {
+    question: "4. Quelle unité utilise-t-on pour mesurer une masse ?",
+    options: ["Litre", "Kilogramme", "Mètre"],
+    correct: 1,
+    correction: "La masse se mesure en kilogrammes (kg)."
+  },
+  {
+    question: "5. Lequel est un liquide ?",
+    options: ["L’air", "Le lait", "Le sel"],
+    correct: 1,
+    correction: "Le lait est un liquide. L’air est un gaz, le sel est solide."
+  },
+  {
+    question: "6. Que signifie ‘fondre’ ?",
+    options: ["Passer de liquide à solide", "Passer de gaz à liquide", "Passer de solide à liquide"],
+    correct: 2,
+    correction: "Fondre signifie passer de l'état solide à liquide (ex : glace → eau)."
+  },
+  {
+    question: "7. Quel appareil mesure une température ?",
+    options: ["Baromètre", "Thermomètre", "Règle"],
+    correct: 1,
+    correction: "Le thermomètre mesure la température."
+  },
+  {
+    question: "8. L’eau de mer est-elle potable ?",
+    options: ["Oui", "Non", "Seulement si elle est froide"],
+    correct: 1,
+    correction: "L’eau de mer contient du sel et n’est pas potable."
+  },
+  {
+    question: "9. Quel gaz est essentiel pour respirer ?",
+    options: ["Dioxyde de carbone", "Azote", "Dioxygène"],
+    correct: 2,
+    correction: "Le dioxygène (O2) est essentiel pour la respiration."
+  },
+  {
+    question: "10. Quelle est la forme de la Terre ?",
+    options: ["Plate", "Carrée", "Sphérique"],
+    correct: 2,
+    correction: "La Terre a une forme sphérique légèrement aplatie aux pôles."
+  },
+  {
+    question: "11. Que contient l'air ?",
+    options: ["Du vide", "Des gaz", "Du liquide"],
+    correct: 1,
+    correction: "L'air est un mélange de plusieurs gaz (dioxygène, azote…)."
+  },
+  {
+    question: "12. Quelle matière est magnétique ?",
+    options: ["Le plastique", "Le fer", "Le bois"],
+    correct: 1,
+    correction: "Le fer est une matière magnétique."
+  },
+  {
+    question: "13. Que faut-il pour voir un objet ?",
+    options: ["Qu’il bouge", "Qu’il soit éclairé", "Qu’il soit lourd"],
+    correct: 1,
+    correction: "Un objet doit être éclairé pour être vu."
+  },
+  {
+    question: "14. Que produit une pile ?",
+    options: ["Du son", "De l’électricité", "De la lumière"],
+    correct: 1,
+    correction: "Une pile produit de l’électricité."
+  },
+  {
+    question: "15. Que permet un interrupteur ?",
+    options: ["Allumer ou éteindre", "Changer la couleur", "Augmenter le son"],
+    correct: 0,
+    correction: "Un interrupteur permet d’allumer ou d’éteindre un circuit électrique."
+  },
+  {
+    question: "16. Que mesure-t-on avec une règle ?",
+    options: ["Le poids", "La distance", "La température"],
+    correct: 1,
+    correction: "On mesure une distance ou une longueur avec une règle."
+  },
+  {
+    question: "17. Qu’est-ce qu’un solide ?",
+    options: ["Un gaz invisible", "Une matière rigide", "Un liquide épais"],
+    correct: 1,
+    correction: "Un solide a une forme propre et est rigide."
+  },
+  {
+    question: "18. Que devient l’eau lorsqu’on la chauffe très fort ?",
+    options: ["Elle s'évapore", "Elle devient du sel", "Elle se congèle"],
+    correct: 0,
+    correction: "En chauffant, l’eau s’évapore et devient vapeur (état gazeux)."
+  },
+  {
+    question: "19. Quel est l’état de l’air ?",
+    options: ["Liquide", "Solide", "Gazeux"],
+    correct: 2,
+    correction: "L’air est un gaz."
+  },
+  {
+    question: "20. Quelle action fait passer de liquide à solide ?",
+    options: ["Fondre", "Geler", "Bouillir"],
+    correct: 1,
+    correction: "Geler correspond au passage de l’état liquide à solide."
+  }
+];
+
+const form = document.getElementById("qcmForm");
+
+questions.forEach((q, i) => {
+  const div = document.createElement("div");
+  div.className = "question";
+  div.innerHTML = `<p>${q.question}</p>` + q.options.map((opt, j) => `
+    <label class="reponse">
+      <input type="radio" name="q${i}" value="${j}"> ${opt}
+    </label><br/>
+  `).join("") + `<div id="corr${i}" class="correction"></div>`;
+  form.appendChild(div);
+});
+
+function corriger() {
+  let score = 0;
+  questions.forEach((q, i) => {
+    const radios = document.getElementsByName(`q${i}`);
+    let selected = -1;
+    radios.forEach((r, index) => {
+      if (r.checked) selected = parseInt(r.value);
+    });
+    const correctionDiv = document.getElementById(`corr${i}`);
+    if (selected === q.correct) {
+      score++;
+      correctionDiv.innerHTML = `<span class="correct">✔ Bonne réponse</span>`;
+    } else {
+      correctionDiv.innerHTML = `✘ Mauvaise réponse. ${q.correction}`;
+    }
+  });
+  document.getElementById("resultat").innerText = `Votre score : ${score} / ${questions.length}`;
+}
+</script>
+
+</body>
+</html>
+
+
+  <script>
+    
+  </script>
+</body>
+</html>
